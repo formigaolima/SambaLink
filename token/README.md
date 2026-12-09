@@ -1,24 +1,37 @@
-# SambaLink Token (SBL) — draft only
+# SambaLink Token (SBL) — prototype
 
-This folder contains an un-deployed ERC-20 compatible fixed-supply contract draft. ERC-20 compatibility is also commonly used on BNB Smart Chain (BEP-20-compatible tooling).
+Status: source code scaffold only. Not deployed, audited, offered, or transferable on a live network.
 
-## Draft parameters
-- Name: SambaLink
+## Design
+- ERC-20, OpenZeppelin Contracts
+- Name: SambaLink Token
 - Symbol: SBL
-- Initial supply: 1,000,000,000 SBL
-- Decimals: 18 (OpenZeppelin ERC20 default)
-- Additional minting: none in this contract
-- Transfer tax: none in this contract
-- Initial recipient: the deploying wallet receives the full initial supply
+- Fixed supply: 1,000,000,000 SBL (18 decimals)
+- 0% transfer tax
+- No owner/admin, additional minting, pause, blacklist, or upgrade functions
+- Constructor mints the entire supply to the deploying wallet.
 
-## Important allocation mismatch
-A proposed allocation discussed separately (community, liquidity, cultural projects, treasury, team vesting, partnerships) is not implemented by this simple contract. Before deployment, decide whether to use separate vesting/treasury contracts and publish exact wallet allocations. Do not promise locked liquidity or vesting unless contracts and evidence exist.
+## Important allocation warning
+The current contract mints all tokens to the deployer. This is a test scaffold, NOT the final distribution design. Before any mainnet deployment, decide and verify allocation wallets and implement a reviewed distribution mechanism (or distribute using a documented multisig process). Never share a seed phrase or private key.
 
-## Before any deployment or public offer
-1. Obtain legal advice on EU MiCA and any applicable financial, consumer, AML, sanctions, tax, and marketing rules.
-2. Define token utility, governance, transfer restrictions (if any), distribution, treasury controls, and risk disclosures.
-3. Have the contract independently reviewed and audited; add tests and deployment verification.
-4. Use a hardware wallet or multisig for treasury and deployment administration.
-5. Publish verified contract address and source only after deployment and independent verification.
+## Free test workflow
+1. Install Node.js and dependencies: `npm install`
+2. Copy `.env.example` to `.env` and set a dedicated TEST wallet private key.
+3. Obtain test MATIC from an official Polygon Amoy faucet; test tokens have no monetary value.
+4. Run `npm test`, then `npm run compile`.
+5. Only after tests, run `npm run deploy:amoy`.
 
-This code is educational development material, not an offer, investment recommendation, or guarantee of value. It has not been audited and must not be deployed with funds or promoted as a live token.
+The deployer key belongs only in the local ignored `.env` file. Never paste it into ChatGPT, GitHub, source code, screenshots, or a public repository.
+
+## Polygon Amoy
+Chain ID: 80002. Testnet deployment requires test MATIC for gas; do not buy mainnet MATIC for this development phase.
+
+## Before Polygon mainnet
+- Complete automated unit, integration, and invariant tests.
+- Independent smart-contract security review/audit.
+- Confirm allocation addresses and custody/multisig policy.
+- Review EU MiCA, consumer, AML, tax, and marketing obligations with qualified counsel.
+- Obtain explicit project-owner approval and confirm any unavoidable deployment fee.
+- Verify deployed bytecode and publish verified source on the block explorer.
+
+No sale, liquidity pool, price, return, or investment promise is part of this prototype.
