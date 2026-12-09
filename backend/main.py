@@ -7,7 +7,10 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from openai import OpenAI
 
-app = FastAPI(title="SambaLink API", version="0.1.0")
+from events import router as events_router
+
+app = FastAPI(title="SambaLink API", version="0.2.0")
+app.include_router(events_router)
 
 
 class ChatRequest(BaseModel):
@@ -35,7 +38,7 @@ def ai_chat(request: ChatRequest):
                 "European music, culture, community events, and project information. "
                 "Reply in the user's requested language. Do not invent event details."
             ),
-            input=request.message,
+            input=f"Preferred response language: {request.language}.\n\n{request.message}",
         )
         return {"reply": response.output_text, "language": request.language}
     except Exception:
