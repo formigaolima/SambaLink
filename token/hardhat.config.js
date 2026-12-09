@@ -10,7 +10,7 @@ module.exports = {
   },
   networks: {
     polygonAmoy: {
-      url: POLYGON_AMOY_RPC_URL || "https://rpc-amoy.polygon.technology",
+      url: POLYGON_AMOY_RPC_URL || "https://polygon-amoy.drpc.org",
       chainId: 80002,
       accounts: DEPLOYER_PRIVATE_KEY ? [DEPLOYER_PRIVATE_KEY] : []
     }
