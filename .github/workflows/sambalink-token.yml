@@ -1,0 +1,33 @@
+name: SambaLink Token CI
+
+on:
+  push:
+    paths:
+      - "token/**"
+      - ".github/workflows/sambalink-token.yml"
+  pull_request:
+    paths:
+      - "token/**"
+      - ".github/workflows/sambalink-token.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: token
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: token/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Compile contracts
+        run: npm run compile
+      - name: Run tests
+        run: npm test
