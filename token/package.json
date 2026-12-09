@@ -1,0 +1,17 @@
+{
+  "name": "sambalink-token",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SambaLink SBL ERC-20 prototype and Polygon Amoy test setup",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:amoy": "hardhat run scripts/deploy.js --network polygonAmoy"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^5.4.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.17"
+  }
+}
